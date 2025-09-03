@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <button id="saveBtn">Save Data</button>
+
+
+    
+
+
+</head>
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbzaNclTbHWeoI5-wYSwUkakNDJ0QAf_8pMx2D-G7ptK4Yd_FwX8iCmF8NbFL1PzgkdF1A/exec"; // paste your Web App URL here
+
+  document.getElementById("saveBtn").addEventListener("click", () => {
+    const payload = { name: "REQUISO, RODNEY B.", score: 95 };
+
+    fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.text())
+    .then(msg => alert(msg))
+    .catch(err => console.error("Error:", err));
+  });
+</script>
+
+<body>
+    
+</body>
+</html>
